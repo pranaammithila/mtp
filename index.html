@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>मैथिली समाचार शोधक टूल</title>
+<title>मैथिली समाचार संशोधन - Password Protected</title>
 <style>
 body {
     font-family: Arial, sans-serif;
@@ -152,6 +152,38 @@ button:hover {
 </style>
 </head>
 <body>
+
+<style>
+#appShell { display: none; }
+#loginScreen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; box-sizing: border-box; background: #f5f5f5;
+}
+.login-card {
+    width: 100%; max-width: 390px; background: #fff; padding: 25px;
+    border-radius: 12px; box-shadow: 0 3px 18px rgba(0,0,0,.12);
+    box-sizing: border-box; text-align: center;
+}
+.login-card h2 { margin-top: 0; }
+.login-card input { margin: 12px 0; }
+.login-card button { width: 100%; }
+#loginError { color: #c62828; min-height: 22px; font-size: 14px; }
+#logoutBtn { background: #555; margin-bottom: 12px; }
+</style>
+<div id="loginScreen">
+  <div class="login-card">
+    <h2>मैथिली समाचार संशोधन टूल</h2>
+    <p>वेबसाइट खोलबाक लेल पासवर्ड दिअ।</p>
+    <form id="loginForm">
+      <input id="sitePassword" type="password" placeholder="पासवर्ड लिखू" autocomplete="current-password" required>
+      <button type="submit">Login</button>
+    </form>
+    <div id="loginError" aria-live="polite"></div>
+  </div>
+</div>
+<div id="appShell">
+  <button id="logoutBtn" type="button">Logout / Lock</button>
+
  
 <div class="box">
     <input id="oldWord" type="text" placeholder="पुरान शब्द">
@@ -209,7 +241,43 @@ button:hover {
 </div>
  
 <script>
-const rules = [
+
+// अपना पासवर्ड एतय बदलू। ई HTML file में plain text रहत, तेँ ई basic lock मात्र अछि।
+const ADMIN_PASSWORD = "CHANGE_ME_123";
+
+function unlockApp() {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("appShell").style.display = "block";
+    try { sessionStorage.setItem("maithiliNewsUnlocked", "yes"); } catch (e) {}
+}
+function lockApp() {
+    try { sessionStorage.removeItem("maithiliNewsUnlocked"); } catch (e) {}
+    document.getElementById("appShell").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
+    document.getElementById("sitePassword").value = "";
+}
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const entered = document.getElementById("sitePassword").value;
+    if (entered === ADMIN_PASSWORD) {
+        document.getElementById("loginError").textContent = "";
+        unlockApp();
+    } else {
+        document.getElementById("loginError").textContent = "गलत पासवर्ड। फेर प्रयास करू।";
+        document.getElementById("sitePassword").select();
+    }
+});
+document.getElementById("logoutBtn").addEventListener("click", lockApp);
+window.addEventListener("DOMContentLoaded", function() {
+    let alreadyUnlocked = false;
+    try { alreadyUnlocked = sessionStorage.getItem("maithiliNewsUnlocked") === "yes"; } catch (e) {}
+    if (alreadyUnlocked) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appShell").style.display = "block";
+    }
+});
+
+const defaultRules = [
     ["सँ","सं"], ["केँ","कें"], ["पानी","पानि"], ["कहलथिन","कहलनि"], ["while","जखनकि"], ["जबकि","जखनकि"],
     ["आज","आइ"], ["केवल","मात्र"], ["चौथा","चारिम"], ["मिट्टी","माटि"],
     ["तीसरा","तेसर"], ["दूसरा","दोसर"], ["पांचवां","पांचम"], ["अब तक","एखन धरि"],
@@ -265,15 +333,36 @@ const photoNameInput = document.getElementById("photoName");
 const imageInput = document.getElementById("imageInput");
 const imagePreview = document.getElementById("imagePreview");
  
-let customRules = JSON.parse(localStorage.getItem("customRules") || "[]");
-customRules.forEach(rule => { rules.push(rule); });
- 
-function replaceWholeWord(text, find, replace) {
-    const escaped = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp('(^|[^\\u0900-\\u097Fa-zA-Z0-9])(' + escaped + ')(?=[^\\u0900-\\u097Fa-zA-Z0-9]|$)', 'g');
-    return text.replace(regex, (match, p1, p2) => p1 + replace);
+// Custom rules are stored separately from built-in rules.
+function readStoredArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(value) ? value : [];
+    } catch (error) {
+        console.warn("Could not read saved data:", key, error);
+        return [];
+    }
+}
+let customRules = readStoredArray("customRules");
+
+function getAllRules() {
+    return [...defaultRules, ...customRules]
+        .filter(rule => Array.isArray(rule) && rule.length >= 2 && String(rule[0]).length)
+        .map((rule, index) => ({ rule, index }))
+        .sort((a, b) => String(b.rule[0]).length - String(a.rule[0]).length || a.index - b.index)
+        .map(item => item.rule);
 }
  
+function replaceWholeWord(text, find, replace) {
+    if (!find) return text;
+    const escaped = String(find).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Devanagari vowel signs are Unicode combining marks, so include \p{M}.
+    const regex = new RegExp(
+        '(^|[^\\p{L}\\p{M}\\p{N}])(' + escaped + ')(?=$|[^\\p{L}\\p{M}\\p{N}])',
+        'gu'
+    );
+    return String(text).replace(regex, (match, prefix) => prefix + replace);
+} 
 function processNews(){
     let text = inputNews.value;
      
@@ -284,16 +373,16 @@ function processNews(){
     text = text.replace(/([\u0900-\u097F]+)(सं|सँ)(?=\s|$)/g, '$1 सं');
     text = text.replace(/([\u0900-\u097F]+)सभ(?!ा)(?=\s|$)/g, '$1 सभ');
      
-    text = text.replace(/\bमें\b/g, 'मे');
-    text = text.replace(/\bदोनों\b/g, 'दूनू');
+    text = replaceWholeWord(text, 'में', 'मे');
+    text = replaceWholeWord(text, 'दोनों', 'दूनू');
     text = text.replace(/सुबह/g, 'भोर');
     text = text.replace(/गुरुवार/g, 'बृहस्पति');
     text = text.replace(/NHAI/g, 'एनएचएआई');
     text = text.replace(/लयकऽ/g, 'लए कए');
      
-    text = text.replace(/\bको\b/g, '');
+    text = replaceWholeWord(text, 'को', ' ');
      
-    rules.forEach(rule => {
+    getAllRules().forEach(rule => {
         text = replaceWholeWord(text, rule[0], rule[1]);
     });
      
@@ -392,8 +481,12 @@ document.getElementById("addRuleBtn").addEventListener("click", () => {
     let oldWord = document.getElementById("oldWord").value.trim();
     let newWord = document.getElementById("newWord").value.trim();
     if(!oldWord || !newWord){ alert("दुनू शब्द भरू"); return; }
-    rules.push([oldWord, newWord]);
-    customRules.push([oldWord, newWord]);
+    const existingIndex = customRules.findIndex(rule => rule[0] === oldWord);
+    if (existingIndex >= 0) {
+        customRules[existingIndex] = [oldWord, newWord];
+    } else {
+        customRules.push([oldWord, newWord]);
+    }
     localStorage.setItem("customRules", JSON.stringify(customRules));
     showRules();
     document.getElementById("oldWord").value = "";
@@ -401,12 +494,18 @@ document.getElementById("addRuleBtn").addEventListener("click", () => {
     updateCounts();
 });
  
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+}
+
 function showRules(){
     let html = "";
     customRules.forEach((rule, index) => {
-        html += `<div><span>${rule[0]} ➜ ${rule[1]}</span> <button style="background:#dc3232" onclick="deleteRule(${index})">Delete</button></div>`;
+        html += `<div><span>${escapeHtml(rule[0])} ➜ ${escapeHtml(rule[1])}</span> <button style="background:#dc3232" onclick="deleteRule(${index})">Delete</button></div>`;
     });
-    ruleList.innerHTML = html;
+    ruleList.innerHTML = html || '<div>अखन कोनो Custom Rule नहि अछि।</div>';
 }
  
 function deleteRule(index){
@@ -479,7 +578,7 @@ document.getElementById("downloadImgBtn").addEventListener("click", function() {
      
     let filename = photoNameInput.value.trim();
     if (!filename) {
-        filename = "image_101";
+        filename = "101";
     }
  
     const canvas = document.createElement("canvas");
@@ -525,5 +624,6 @@ window.addEventListener("load", () => {
     updateStats();
 });
 </script>
+</div>
 </body>
 </html>
