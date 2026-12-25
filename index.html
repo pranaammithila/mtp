@@ -5,141 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>मैथिली समाचार संशोधन - Password Protected</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
-    padding: 10px;
-    margin: 0;
-    box-sizing: border-box;
-}
- 
-.box {
-    background: #fff;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    box-shadow: 0 1px 5px rgba(0,0,0,.1);
-}
- 
-.grid-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
- 
+body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 10px; margin: 0; box-sizing: border-box; }
+.box { background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.1); }
+.grid-box { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 @media(max-width: 768px) {
-    .grid-box { 
-        grid-template-columns: 1fr; 
-        gap: 10px;
-    }
-    textarea {
-        height: 180px !important;
-    }
+    .grid-box { grid-template-columns: 1fr; gap: 10px; }
+    textarea { height: 180px !important; }
 }
- 
-textarea {
-    width: 100%;
-    height: 250px;
-    padding: 10px;
-    font-size: 18px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    box-sizing: border-box;
-    resize: vertical;
-}
- 
-input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    box-sizing: border-box;
-    font-size: 16px;
-}
- 
-.btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
- 
-button {
-    padding: 8px 14px;
-    flex: 0 1 auto;
-    width: auto;
-    min-width: unset;
-    cursor: pointer;
-    border: none;
-    border-radius: 6px;
-    background: #0073aa;
-    color: #fff;
-    font-size: 15px;
-    font-weight: bold;
-    text-align: center;
-    touch-action: manipulation;
-    transition: background 0.2s ease;
-}
- 
-button:hover {
-    background: #005f8d;
-}
- 
-#savedNewsList div, #ruleList div {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-}
- 
-#countBox {
-    margin-top: 10px;
-    font-weight: bold;
-    font-size: 14px;
-}
- 
-.live-counter {
-    font-size: 14px;
-    color: #555;
-    margin-top: 5px;
-    font-weight: bold;
-}
- 
-.photo-flex, .find-replace-flex {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
- 
+textarea { width: 100%; height: 250px; padding: 10px; font-size: 18px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; resize: vertical; }
+input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+button { padding: 8px 14px; flex: 0 1 auto; width: auto; cursor: pointer; border: none; border-radius: 6px; background: #0073aa; color: #fff; font-size: 15px; font-weight: bold; text-align: center; touch-action: manipulation; transition: background 0.2s ease; }
+button:hover { background: #005f8d; }
+#savedNewsList div, #ruleList div { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; }
+#countBox { margin-top: 10px; font-weight: bold; font-size: 14px; }
+.live-counter { font-size: 14px; color: #555; margin-top: 5px; font-weight: bold; }
+.photo-flex, .find-replace-flex { display: flex; flex-direction: column; gap: 10px; }
 @media(min-width: 600px) {
-    .photo-flex, .find-replace-flex {
-        flex-direction: row;
-        align-items: center;
-    }
-    .photo-flex input, .find-replace-flex input {
-        width: auto;
-        flex: 1;
-        margin-bottom: 0;
-    }
+    .photo-flex, .find-replace-flex { flex-direction: row; align-items: center; }
+    .photo-flex input, .find-replace-flex input { width: auto; flex: 1; margin-bottom: 0; }
 }
- 
-.photo-flex input[type="file"] {
-    display: none;
-}
- 
-.image-preview-box {
-    margin-top: 15px;
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-    display: none;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-}
- 
+.photo-flex input[type="file"] { display: none; }
+.image-preview-box { margin-top: 15px; width: 100%; max-width: 300px; height: auto; display: none; border: 1px solid #ddd; border-radius: 6px; }
 .upload-btn { background: #2271b1; }
 .download-btn { background: #46b450; }
 .download-btn:hover { background: #34963b; }
@@ -149,27 +36,18 @@ button:hover {
 .output-find-btn:hover { background: #b53e36; }
 .clean-btn { background: #f0b84c; color: #000; }
 .clean-btn:hover { background: #dca334; }
-</style>
-</head>
-<body>
-
-<style>
 #appShell { display: none; }
-#loginScreen {
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    padding: 20px; box-sizing: border-box; background: #f5f5f5;
-}
-.login-card {
-    width: 100%; max-width: 390px; background: #fff; padding: 25px;
-    border-radius: 12px; box-shadow: 0 3px 18px rgba(0,0,0,.12);
-    box-sizing: border-box; text-align: center;
-}
+#loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: #f5f5f5; }
+.login-card { width: 100%; max-width: 390px; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 3px 18px rgba(0,0,0,.12); box-sizing: border-box; text-align: center; }
 .login-card h2 { margin-top: 0; }
 .login-card input { margin: 12px 0; }
 .login-card button { width: 100%; }
 #loginError { color: #c62828; min-height: 22px; font-size: 14px; }
 #logoutBtn { background: #555; margin-bottom: 12px; }
 </style>
+</head>
+<body>
+
 <div id="loginScreen">
   <div class="login-card">
     <h2>मैथिली समाचार संशोधन टूल</h2>
@@ -181,149 +59,125 @@ button:hover {
     <div id="loginError" aria-live="polite"></div>
   </div>
 </div>
+
 <div id="appShell">
   <button id="logoutBtn" type="button">Logout / Lock</button>
 
- 
-<div class="box">
-    <input id="oldWord" type="text" placeholder="पुरान शब्द">
-    <input id="newWord" type="text" placeholder="नव शब्द">
-    <button id="addRuleBtn">Add Rule</button>
+  <div class="box">
+      <input id="oldWord" type="text" placeholder="पुरान शब्द">
+      <input id="newWord" type="text" placeholder="नव शब्द">
+      <button id="addRuleBtn">Add Rule</button>
+  </div>
+
+  <div class="grid-box">
+      <div class="box">
+          <textarea id="inputNews" placeholder="एतय समाचार पेस्ट करू"></textarea>
+          <div id="inputStats" class="live-counter">शब्द: 0 | अक्षर: 0</div>
+      </div>
+      <div class="box">
+          <textarea id="outputNews" placeholder="सुधारल समाचार एतय आएत"></textarea>
+          <div id="outputStats" class="live-counter">शब्द: 0 | अक्षर: 0</div>
+      </div>
+  </div>
+
+  <div class="box btn-group">
+      <button id="correctBtn">सुधारू</button>
+      <button class="clean-btn" id="cleanMarkdownBtn">Clean **</button>
+      <button id="copyBtn">Copy</button>
+      <button id="saveBtn">Save</button>
+      <button id="clearBtn">Clear</button>
+  </div>
+
+  <div class="box">
+      <h3>Find & Replace in Output Box (सुधारल समाचार में बदलू)</h3>
+      <div class="find-replace-flex">
+          <input id="findOutputWord" type="text" placeholder="आउटपुट बॉक्स में की ताकब?">
+          <input id="replaceOutputWord" type="text" placeholder="ओकरा ककरा सं बदलब?">
+          <button class="output-find-btn" id="replaceOutputBtn">Replace All</button>
+      </div>
+  </div>
+
+  <div class="box">
+      <h3>Photo Converter Tools</h3>
+      <div class="photo-flex">
+          <input id="photoName" type="text" placeholder="फ़ोटो नंबर या नाम (जैसे: 101)">
+          <button class="upload-btn" onclick="document.getElementById('imageInput').click()">Upload Image</button>
+          <input type="file" id="imageInput" accept="image/*">
+          <button class="download-btn" id="downloadImgBtn">Download JPEG</button>
+          <button class="clear-img-btn" id="clearImgBtn">Clear Image</button>
+      </div>
+      <img id="imagePreview" class="image-preview-box" alt="Preview">
+  </div>
+
+  <div class="box">
+      <h3>Custom Rules</h3>
+      <div id="ruleList"></div>
+      <hr>
+      <h3>Saved News</h3>
+      <div id="savedNewsList"></div>
+      <div id="countBox"></div>
+  </div>
 </div>
- 
-<div class="grid-box">
-    <div class="box">
-        <textarea id="inputNews" placeholder="एतय समाचार पेस्ट करू"></textarea>
-        <div id="inputStats" class="live-counter">शब्द: 0 | अक्षर: 0</div>
-    </div>
-    <div class="box">
-        <textarea id="outputNews" placeholder="सुधारल समाचार एतय आएत"></textarea>
-        <div id="outputStats" class="live-counter">शब्द: 0 | अक्षर: 0</div>
-    </div>
-</div>
- 
-<div class="box btn-group">
-    <button id="correctBtn">सुधारू</button>
-    <button class="clean-btn" id="cleanMarkdownBtn">Clean **</button>
-    <button id="copyBtn">Copy</button>
-    <button id="saveBtn">Save</button>
-    <button id="clearBtn">Clear</button>
-</div>
- 
-<div class="box">
-    <h3>Find & Replace in Output Box (सुधारल समाचार में बदलू)</h3>
-    <div class="find-replace-flex">
-        <input id="findOutputWord" type="text" placeholder="आउटपुट बॉक्स में की ताकब?">
-        <input id="replaceOutputWord" type="text" placeholder="ओकरा ककरा सं बदलब?">
-        <button class="output-find-btn" id="replaceOutputBtn">Replace All</button>
-    </div>
-</div>
- 
-<div class="box">
-    <h3>Photo Converter Tools</h3>
-    <div class="photo-flex">
-        <input id="photoName" type="text" placeholder="फ़ोटो नंबर या नाम (जैसे: 101)">
-        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">Upload Image</button>
-        <input type="file" id="imageInput" accept="image/*">
-        <button class="download-btn" id="downloadImgBtn">Download JPEG</button>
-        <button class="clear-img-btn" id="clearImgBtn">Clear Image</button>
-    </div>
-    <img id="imagePreview" class="image-preview-box" alt="Preview">
-</div>
- 
-<div class="box">
-    <h3>Custom Rules</h3>
-    <div id="ruleList"></div>
-    <hr>
-    <h3>Saved News</h3>
-    <div id="savedNewsList"></div>
-    <div id="countBox"></div>
-</div>
- 
+
 <script>
+const API_BASE = "https://amitabh.pythonanywhere.com";
 
-// अपना पासवर्ड एतय बदलू। ई HTML file में plain text रहत, तेँ ई basic lock मात्र अछि।
-const ADMIN_PASSWORD = "ME@123";
-
-function unlockApp() {
+function unlockApp(pwd) {
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("appShell").style.display = "block";
-    try { sessionStorage.setItem("maithiliNewsUnlocked", "yes"); } catch (e) {}
+    try {
+        sessionStorage.setItem("maithiliNewsUnlocked", "yes");
+        sessionStorage.setItem("maithiliNewsKey", pwd);
+    } catch (e) {}
 }
+
 function lockApp() {
-    try { sessionStorage.removeItem("maithiliNewsUnlocked"); } catch (e) {}
+    try {
+        sessionStorage.removeItem("maithiliNewsUnlocked");
+        sessionStorage.removeItem("maithiliNewsKey");
+    } catch (e) {}
     document.getElementById("appShell").style.display = "none";
     document.getElementById("loginScreen").style.display = "flex";
     document.getElementById("sitePassword").value = "";
 }
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
     const entered = document.getElementById("sitePassword").value;
-    if (entered === ADMIN_PASSWORD) {
-        document.getElementById("loginError").textContent = "";
-        unlockApp();
-    } else {
-        document.getElementById("loginError").textContent = "गलत पासवर्ड। फेर प्रयास करू।";
-        document.getElementById("sitePassword").select();
+    const errEl = document.getElementById("loginError");
+    errEl.textContent = "जांच होइत अछि...";
+    try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: entered })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+            errEl.textContent = "";
+            unlockApp(entered);
+        } else {
+            errEl.textContent = data.error || "गलत पासवर्ड। फेर प्रयास करू।";
+            document.getElementById("sitePassword").select();
+        }
+    } catch (e) {
+        errEl.textContent = "सर्वर सं संपर्क नहि भेल।";
     }
 });
+
 document.getElementById("logoutBtn").addEventListener("click", lockApp);
+
 window.addEventListener("DOMContentLoaded", function() {
     let alreadyUnlocked = false;
-    try { alreadyUnlocked = sessionStorage.getItem("maithiliNewsUnlocked") === "yes"; } catch (e) {}
+    try {
+        alreadyUnlocked = sessionStorage.getItem("maithiliNewsUnlocked") === "yes" && !!sessionStorage.getItem("maithiliNewsKey");
+    } catch (e) {}
     if (alreadyUnlocked) {
         document.getElementById("loginScreen").style.display = "none";
         document.getElementById("appShell").style.display = "block";
     }
 });
 
-const defaultRules = [
-    ["सँ","सं"], ["केँ","कें"], ["पानी","पानि"], ["कहलथिन","कहलनि"], ["while","जखनकि"], ["जबकि","जखनकि"],
-    ["आज","आइ"], ["केवल","मात्र"], ["चौथा","चारिम"], ["मिट्टी","माटि"],
-    ["तीसरा","तेसर"], ["दूसरा","दोसर"], ["पांचवां","पांचम"], ["अब तक","एखन धरि"],
-    ["बड़ा","पैघ"], ["नजर","नजरि"], ["आग","आगि"], ["मरीज़","रोगी"], ["मरीज","रोगी"], ["गिरा","खसल"],
-    ["गिरे","खसल"], ["राहत","राहति"], ["बार-बार","बेर-बेर"], ["मिलल","भेटल"], ["ओर से","दिस सं"],
-    ["सिर्फ","मात्र"], ["तालाब","पोखरि"], ["भ","भए"], ["सफेद","उजर"],
-    ["मौसम","मौसिम"], ["मौसमक","मौसिमक"], ["बनाए","बना"], ["खिलाड़ी","खेलाड़ी"], ["अनेक","कतेको"],
-    ["खिलाड़ीक","खेलाड़ीक"], ["बेहतर","नीक"], ["संभाललनि","संभारलनि"],
-    ["मुकाबलाक","मोकाबलाक"], ["दिलौलनि","दियौलनि"], ["तऽ","तं"], ["होएत","होयत"],
-    ["होएला","भेला"], ["फैलैत","पसरैत"], ["लाखों","लाखो"], ["सम्पूर्ण","संपूर्ण"], ["फैलल","पसरल"],
-    ["सम्पत्ति","संपत्ति"], ["सम्पर्क","संपर्क"], ["सम्पादन","संपादन"], ["सम्पन्न","संपन्न"],
-    ["सम्पन्नता","संपन्नता"], ["सम्प्रदाय","संप्रदाय"], ["सम्प्रेषण","संप्रेषण"], ["सम्पोषण","संपोषण"],
-    ["सम्बन्ध","संबंध"], ["सम्बन्धित","संबंधित"], ["सम्बन्धी","संबंधी"], ["सम्बोधन","संबोधन"],
-    ["सम्बल","संबल"], ["करि","कए"], ["जाएबा पर", "गेला पर"], ["जाएबापर", "गेला पर"], ["आरम्भ", "आरंभ"],
-    ["कएने", "केने"], ["जनआन्दोलन", "जनआंदोलन"], ["आन्दोलन", "आंदोलन"], ["अत्यन्त", "अत्यंत"], ["कार्रवाई","कारबाइ"],
-    ["सिन्दूर", "सिंदूर"], ["निरन्तर", "निरंतर"], ["महागठबन्धनक", "महागठबंधनक"], ["महागठबन्धन", "महागठबंधन"],
-    ["गठबन्धन", "गठबंधन"], ["सम्भव","संभव"], ["सम्भावना","संभावना"], ["सम्भाल","संभाल"], ["सम्भवतः","संभवतः"], ["सम्भाषण","संभाषण"],
-    ["कहा","कहलनि"], ["बताया","बतौलनि"], ["पूरी तरह","पूरा तरहे"], ["हुनका कहलनि","ओ कहलनि"], ["चार","चारि"],
-    ["ओर सं","दिस सं"], ["वाला","बला"], ["तहत","अंतर्गत"], ["जल्द","शीघ्र"], ["आगाँ","आगू"],
-    ["विश्वभर","विश्वभरि"], ["देशभर","देशभरि"], ["हुनकें","हुनका"], ["काफी","बहुत"],
-    ["घाम","रौद"], ["वर्षा","बरखा"], ["रुपया","रुपैया"], ["खड़ा","ठाढ़"],
-    ["नुकसान","नोकसान"], ["पौधा","गाछ"], ["रख","राखि"], ["बड़ी","पैघ"], ["कार्रवाईक","कारबाइक"],
-    ["बड़े","पैघ"], ["वाले","बला"], ["सबसे","सबसं"], ["शाम","सांझ"], ["संझा","सांझ"],
-    ["सोमवार","सोम"], ["मंगलवार","मंगल"], ["बुधवार","बुध"], ["सफर","यात्रा"],
-    ["शुक्रवार","शुक्र"], ["शनिवार","शनि"], ["रविवार","रवि"], ["निर्देश दिया","निर्देश देलनि"],
-    ["समीक्षा की","समीक्षा कएलनि"], ["समीक्षाकी","समीक्षा कएलनि"], ["मांग की","मांग राखल गेल"], ["मांगकी","मांग राखल गेल"], ["निर्णय लिया","निर्णय लेल गेल"],
-    ["शुरू हुआ","शुरु भेल"], ["शुरूहुआ","शुरु भेल"], ["शुरू हुई","शुरु भेल"], ["शुरूहुई","शुरु भेल"], ["समाप्त हुआ","समापन भेल"], ["समाप्तहुआ","समापन भेल"],
-    ["समाप्त हुई","समापन भेल"], ["समाप्तहुई","समापन भेल"], ["चौड़ी","चौड़ा"], ["पहुँचे","पहुंचल"], ["उपस्थित रहे","उपस्थित छलाह"],["उम्रि","उमेर"],
-    ["शामिल हुए","शामिल भेलाह"], ["शामिलहुए","शामिल भेलाह"], ["दूसरी","दोसर"], ["दूसरे","दोसर"], ["तीसरी","तेसर"], ["होमए ","होमय "], ["लोकनि ","लोक "], ["आगाँ ","आगू "], ["तीसरे","तेसर"], ["चौथी","चारिम"], ["चौथे","चारिम"], ["पांचवीं","पांचम"],
-    ["पांचवें","पांचम"], ["बाढ़","बाढ़ि"], ["भ'","भए"], ["भ’","भए"], ["ओर सँ","दिस सं"], ["दिनदहाड़े","दिन-देखाड़"],
-    ["लेकर","लए कए"], ["ले कर","लए कए"], ["कएने","केने"],["बीमारीक","बेमारीक"],
-    ["सुनवाई","सुनवाइ"], ["दुकान","दोकान"], ["होएत","होयत"], ["बर्षाक","बरखाक"],
-    ["दुकानक","दोकानक"], ["दुकानकार","दोकानदार"], ["दुकानदारक","दोकानदारक"],
-    ["खिलाफ","विरुद्ध"], ["मुकाबला","मोकाबला"], ["बीमार","बेमार"], ["बुखार","बोखार"], ["बीमारी","बेमारी"],
-    ["आंधी","अन्हर"], ["तूफान","बीहाड़ि"], ["अखबार","समाचारपत्र"], ["बनेबा","बनाबय"],
-    ["अंधकार","अन्हार"], ["अंधा","आन्हर"], ["अंगूठा","औंठा"], ["अंगूठी","औंठी"],
-    ["अंगोछा","गमछा"], ["अंगार","अंगोर"], ["अचानक","अनचोके"], ["गँबा","गमा"],
-    ["अकेला","एकसर"], ["अगला","अगिला"], ["अगाड़ी","आगा"], ["अगुवाई","अगुआई"],
-    ["अग्नि","आगि"], ["अग्निकांड","अगिलग्गी"], ["अंदर","भीतर"], ["अंदाज","अनुमान"],
-    ["अंदेशा","आशंका"], ["अंतिम","आखरी"], ["अंतर","भेद"], ["रुपयाक","रुपैयाक"],
-    ["ल","लए"], ["लऽ","लए"], ["कऽ","कए"], ["दऽ","दए"], ["भऽ","भए"], ["धूप","रौद"],
-    ["सिर","माथ"], ["हजारों","हजारो"], ["करोड़ों","करोड़ो"], ["सैकड़ों","सैकड़ो"], ["मामला","मामिला"], ["मामलाक","मामिलाक"],
-    ["त","तं"], ["अंतराल","विराम"], ["करनिहार","कएनिहार"],
-    ["IPS","आईपीएस"], ["IAS","आईएएस"], ["IG","आईजी"], ["ADG","एडीजी"], ["CMO","सीएमओ"]
-];
- 
 const inputNews = document.getElementById("inputNews");
 const outputNews = document.getElementById("outputNews");
 const ruleList = document.getElementById("ruleList");
@@ -332,99 +186,80 @@ const countBox = document.getElementById("countBox");
 const photoNameInput = document.getElementById("photoName");
 const imageInput = document.getElementById("imageInput");
 const imagePreview = document.getElementById("imagePreview");
- 
-// Custom rules are stored separately from built-in rules.
+
 function readStoredArray(key) {
     try {
         const value = JSON.parse(localStorage.getItem(key) || "[]");
         return Array.isArray(value) ? value : [];
     } catch (error) {
-        console.warn("Could not read saved data:", key, error);
         return [];
     }
 }
 let customRules = readStoredArray("customRules");
 
-function getAllRules() {
-    return [...defaultRules, ...customRules]
-        .filter(rule => Array.isArray(rule) && rule.length >= 2 && String(rule[0]).length)
-        .map((rule, index) => ({ rule, index }))
-        .sort((a, b) => String(b.rule[0]).length - String(a.rule[0]).length || a.index - b.index)
-        .map(item => item.rule);
-}
- 
 function replaceWholeWord(text, find, replace) {
     if (!find) return text;
     const escaped = String(find).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Devanagari vowel signs are Unicode combining marks, so include \p{M}.
-    const regex = new RegExp(
-        '(^|[^\\p{L}\\p{M}\\p{N}])(' + escaped + ')(?=$|[^\\p{L}\\p{M}\\p{N}])',
-        'gu'
-    );
+    const regex = new RegExp('(^|[^\\p{L}\\p{M}\\p{N}])(' + escaped + ')(?=$|[^\\p{L}\\p{M}\\p{N}])', 'gu');
     return String(text).replace(regex, (match, prefix) => prefix + replace);
-} 
-function processNews(){
-    let text = inputNews.value;
-     
-    text = text.replace(/\*\*(.*?)\*\*/g, '$1');
-     
-    text = text.replace(/([\u0900-\u097F]+)(मे|में)(?=\s|$)/g, '$1 मे');
-    text = text.replace(/([\u0900-\u097F]+)(कें|केँ)(?=\s|$)/g, '$1 कें');
-    text = text.replace(/([\u0900-\u097F]+)(सं|सँ)(?=\s|$)/g, '$1 सं');
-    text = text.replace(/([\u0900-\u097F]+)सभ(?!ा)(?=\s|$)/g, '$1 सभ');
-     
-    text = replaceWholeWord(text, 'में', 'मे');
-    text = replaceWholeWord(text, 'दोनों', 'दूनू');
-    text = text.replace(/सुबह/g, 'भोर');
-    text = text.replace(/गुरुवार/g, 'बृहस्पति');
-    text = text.replace(/NHAI/g, 'एनएचएआई');
-    text = text.replace(/लयकऽ/g, 'लए कए');
-     
-    text = replaceWholeWord(text, 'को', ' ');
-     
-    getAllRules().forEach(rule => {
-        text = replaceWholeWord(text, rule[0], rule[1]);
-    });
-     
-    text = text.replace(/ँ/g, 'ं');
-     
-    text = text.replace(/\s+क(?=\s|$)/g, 'क');
-     
-    const numMap = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
-    text = text.replace(/[०-९]/g, m => numMap[m]);
-     
-    text = text.replace(/(\d+)\s*(वां|वें|वी|वा|म)(?=\s|$)/g, '$1म');
-     
-    text = text.replace(/म्([पफबभ])/g, 'ं$1'); 
-    text = text.replace(/न्([तथदध])/g, 'ं$1'); 
-    text = text.replace(/ण्([टठडढण])/g, 'ं$1');
-     
-    outputNews.value = text.replace(/ {2,}/g, ' ').trim();
-    updateStats();
 }
- 
+
+async function processNews() {
+    const pwd = sessionStorage.getItem("maithiliNewsKey") || "";
+    const btn = document.getElementById("correctBtn");
+    const orig = btn.innerText;
+    btn.innerText = "सुधारि रहल अछि...";
+    btn.disabled = true;
+
+    try {
+        const res = await fetch(`${API_BASE}/api/process`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                password: pwd,
+                text: inputNews.value,
+                customRules: customRules
+            })
+        });
+        if (res.status === 401) {
+            alert("सेशन समाप्त भेल। फेर लॉगिन करू।");
+            lockApp();
+            return;
+        }
+        const data = await res.json();
+        if (data.ok) {
+            outputNews.value = data.output;
+            updateStats();
+        } else {
+            alert("त्रुटि भेल। फेर प्रयास करू।");
+        }
+    } catch (e) {
+        alert("सर्वर सं संपर्क नहि भेल।");
+    } finally {
+        btn.innerText = orig;
+        btn.disabled = false;
+    }
+}
+
 function updateStats() {
     let inText = inputNews.value.trim();
     let inWords = inText === "" ? 0 : inText.split(/\s+/).length;
-    let inChars = inText.length;
-    document.getElementById("inputStats").innerText = `शब्द: ${inWords} | अक्षर: ${inChars}`;
- 
+    document.getElementById("inputStats").innerText = `शब्द: ${inWords} | अक्षर: ${inText.length}`;
+
     let outText = outputNews.value.trim();
     let outWords = outText === "" ? 0 : outText.split(/\s+/).length;
-    let outChars = outText.length;
-    document.getElementById("outputStats").innerText = `शब्द: ${outWords} | अक्षर: ${outChars}`;
+    document.getElementById("outputStats").innerText = `शब्द: ${outWords} | अक्षर: ${outText.length}`;
 }
- 
+
 inputNews.addEventListener("input", updateStats);
 outputNews.addEventListener("input", updateStats);
- 
 document.getElementById("correctBtn").addEventListener("click", processNews);
- 
+
 document.getElementById("cleanMarkdownBtn").addEventListener("click", function() {
     inputNews.value = inputNews.value.replace(/\*\*(.*?)\*\*/g, '$1');
     updateStats();
 });
- 
+
 document.getElementById("copyBtn").addEventListener("click", function(){
     navigator.clipboard.writeText(outputNews.value);
     const origText = this.innerText;
@@ -435,7 +270,7 @@ document.getElementById("copyBtn").addEventListener("click", function(){
         this.style.backgroundColor = "#0073aa";
     }, 1200);
 });
- 
+
 function saveNews(){
     let news = outputNews.value.trim();
     if(news === ""){ alert("पहिने समाचार सुधारू"); return; }
@@ -445,9 +280,8 @@ function saveNews(){
     localStorage.setItem("savedNews", JSON.stringify(savedNews));
     loadSavedNews();
 }
- 
 document.getElementById("saveBtn").addEventListener("click", saveNews);
- 
+
 function loadSavedNews(){
     let savedNews = JSON.parse(localStorage.getItem("savedNews") || "[]");
     let html = "";
@@ -457,26 +291,24 @@ function loadSavedNews(){
     savedNewsList.innerHTML = html;
     updateCounts();
 }
- 
 function openNews(index){
     let savedNews = JSON.parse(localStorage.getItem("savedNews") || "[]");
     outputNews.value = savedNews[index];
     updateStats();
 }
- 
 function deleteSavedNews(index){
     let savedNews = JSON.parse(localStorage.getItem("savedNews") || "[]");
     savedNews.splice(index, 1);
     localStorage.setItem("savedNews", JSON.stringify(savedNews));
     loadSavedNews();
 }
- 
+
 document.getElementById("clearBtn").addEventListener("click", () => {
     inputNews.value = "";
     outputNews.value = "";
     updateStats();
 });
- 
+
 document.getElementById("addRuleBtn").addEventListener("click", () => {
     let oldWord = document.getElementById("oldWord").value.trim();
     let newWord = document.getElementById("newWord").value.trim();
@@ -493,7 +325,7 @@ document.getElementById("addRuleBtn").addEventListener("click", () => {
     document.getElementById("newWord").value = "";
     updateCounts();
 });
- 
+
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -507,55 +339,42 @@ function showRules(){
     });
     ruleList.innerHTML = html || '<div>अखन कोनो Custom Rule नहि अछि।</div>';
 }
- 
+
 function deleteRule(index){
     customRules.splice(index, 1);
     localStorage.setItem("customRules", JSON.stringify(customRules));
     showRules();
     updateCounts();
-    // रीलोड करने की जगह सीधे नियम रिफ्रेश कर दिए गए हैं
 }
- 
+
 function updateCounts(){
     let savedNews = JSON.parse(localStorage.getItem("savedNews") || "[]");
     countBox.innerHTML = "Rules : " + customRules.length + " | Saved News : " + savedNews.length;
 }
- 
+
 document.getElementById("replaceOutputBtn").addEventListener("click", function() {
     let outText = outputNews.value;
     let findWord = document.getElementById("findOutputWord").value;
     let replaceWord = document.getElementById("replaceOutputWord").value;
-     
-    if(!findWord) {
-        alert("कृपया खोजे जानेवाला शब्द दर्ज करें");
-        return;
-    }
-     
+    if(!findWord) { alert("कृपया खोजे जानेवाला शब्द दर्ज करें"); return; }
     outputNews.value = replaceWholeWord(outText, findWord, replaceWord);
     updateStats();
-     
     document.getElementById("findOutputWord").value = "";
     document.getElementById("replaceOutputWord").value = "";
 });
- 
+
 let loadedImage = null;
- 
 imageInput.addEventListener("change", function(e) {
-    if(e.target.files && e.target.files[0]) {
-        loadImage(e.target.files[0]);
-    }
+    if(e.target.files && e.target.files[0]) { loadImage(e.target.files[0]); }
 });
- 
 window.addEventListener("paste", function(e) {
     const items = e.clipboardData.items;
     for (let i = 0; i < items.length; i++) {
         if (items[i].type.indexOf("image") !== -1) {
-            const blob = items[i].getAsFile();
-            loadImage(blob);
+            loadImage(items[i].getAsFile());
         }
     }
 });
- 
 function loadImage(file) {
     const reader = new FileReader();
     reader.onload = function(event) {
@@ -569,53 +388,34 @@ function loadImage(file) {
     };
     reader.readAsDataURL(file);
 }
- 
 document.getElementById("downloadImgBtn").addEventListener("click", function() {
-    if (!loadedImage) {
-        alert("पहिने कोनो फोटो अपलोड या पेस्ट करू");
-        return;
-    }
-     
-    let filename = photoNameInput.value.trim();
-    if (!filename) {
-        filename = "101";
-    }
- 
+    if (!loadedImage) { alert("पहिने कोनो फोटो अपलोड या पेस्ट करू"); return; }
+    let filename = photoNameInput.value.trim() || "101";
     const canvas = document.createElement("canvas");
     canvas.width = loadedImage.naturalWidth;
     canvas.height = loadedImage.naturalHeight;
     const ctx = canvas.getContext("2d");
-     
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(loadedImage, 0, 0);
- 
-    const dataUrl = canvas.toDataURL("image/jpeg", 1.0);
-     
     const link = document.createElement("a");
     link.download = filename + ".jpg";
-    link.href = dataUrl;
+    link.href = canvas.toDataURL("image/jpeg", 1.0);
     link.click();
- 
     const match = filename.match(/(\d+)$/);
     if (match) {
         const nextNum = parseInt(match[1], 10) + 1;
-        const paddedNum = String(nextNum).padStart(match[1].length, '0');
-        photoNameInput.value = filename.replace(/\d+$/, paddedNum);
+        photoNameInput.value = filename.replace(/\d+$/, String(nextNum).padStart(match[1].length, '0'));
     }
 });
- 
 document.getElementById("clearImgBtn").addEventListener("click", function() {
     loadedImage = null;
     imageInput.value = "";
     imagePreview.src = "";
     imagePreview.style.display = "none";
 });
- 
-setInterval(() => {
-    localStorage.setItem("draftNews", inputNews.value);
-}, 5000);
- 
+
+setInterval(() => { localStorage.setItem("draftNews", inputNews.value); }, 5000);
 window.addEventListener("load", () => {
     let draft = localStorage.getItem("draftNews");
     if (draft) { inputNews.value = draft; }
@@ -624,6 +424,5 @@ window.addEventListener("load", () => {
     updateStats();
 });
 </script>
-</div>
 </body>
 </html>
