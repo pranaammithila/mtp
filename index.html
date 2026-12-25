@@ -61,8 +61,9 @@ button:hover { background: #005f8d; }
 </div>
 
 <div id="appShell">
-  <div style="background:#0073aa; color:#fff; padding:5px 12px; border-radius:5px; margin-bottom:10px; font-weight:bold; font-size:13px; text-align:center; letter-spacing:0.5px;">
-    Created BY AMITABH RANJAN JHA, MADHUBANI
+  <div style="background:#0073aa; color:#fff; padding:5px 12px; border-radius:5px; margin-bottom:10px; font-weight:bold; font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <span style="letter-spacing:0.5px;">Created BY AMITABH RANJAN JHA, MADHUBANI</span>
+    <button id="logoutBtn" type="button" style="background:#dc3232; padding:4px 10px; font-size:12px; margin:0; border-radius:4px;">Logout / Lock</button>
   </div>
   <div class="box">
       <input id="oldWord" type="text" placeholder="पुरान शब्द">
@@ -167,7 +168,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 });
 
 
-
+document.getElementById("logoutBtn").addEventListener("click", lockApp);
 window.addEventListener("DOMContentLoaded", function() {
     let alreadyUnlocked = false;
     try {
